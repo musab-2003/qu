@@ -1,0 +1,12 @@
+{% extends "layouts/base.html" %}
+{% block title %} Books Query {% endblock title %}
+
+{% block content %}
+    <h1>Books Result</h1>
+    {% for obj in books %}
+        ID: {{ obj.id }}, Title: {{ obj.title }}, Author: {{ obj.author }}, Price: {{ obj.price }}, Edition: {{ obj.edition }}
+        <hr>
+    {% empty %}
+        <p>No books found.</p>
+    {% endfor %}
+{% endblock content %}
