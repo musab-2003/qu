@@ -1,0 +1,10 @@
+{% extends "layouts/base.html" %}
+{% block title %} Lab 9 - Task 1 {% endblock title %}
+
+{% block content %}
+    <h1>Books Availability Percentage</h1>
+    {% for obj in books %}
+        Title: {{ obj.title }} | Quantity: {{ obj.quantity }} | Availability: {{ obj.availability|floatformat:2 }}%
+        <hr>
+    {% endfor %}
+{% endblock content %}

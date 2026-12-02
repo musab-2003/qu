@@ -1,6 +1,6 @@
 from django.shortcuts import render
-from django.db.models import Q, Count, Sum, Avg, Max, Min
-from .models import Book, Address, Student
+from django.db.models import Q, Count, Sum, Avg, Max, Min, F, FloatField, ExpressionWrapper
+from .models import Book, Address, Student, Publisher, Author
 
 def index(request):
     return render(request, "bookmodule/index.html")
@@ -92,3 +92,44 @@ def task5(request):
 def task7(request):
     cities = Address.objects.annotate(student_count=Count('student'))
     return render(request, 'bookmodule/task7.html', {'cities': cities})
+def lab9_task1(request):
+    total_qty = Book.objects.aggregate(total=Sum('quantity'))['total'] or 1
+    books = Book.objects.annotate(
+        availability=ExpressionWrapper(
+            (F('quantity') * 100.0) / total_qty,
+            output_field=FloatField()
+        )
+    )
+    return render(request, 'bookmodule/lab9_task1.html', {'books': books})
+
+def lab9_task2(request):
+    publishers = Publisher.objects.annotate(total_stock=Sum('book__quantity'))
+    return render(request, 'bookmodule/lab9_task2.html', {'publishers': publishers})
+
+def lab9_task3(request):
+    publishers = Publisher.objects.annotate(oldest_book=Min('book__pubdate'))
+    return render(request, 'bookmodule/lab9_task3.html', {'publishers': publishers})
+
+def lab9_task4(request):
+    publishers = Publisher.objects.annotate(
+        avg_price=Avg('book__price'),
+        min_price=Min('book__price'),
+        max_price=Max('book__price')
+    )
+    return render(request, 'bookmodule/lab9_task4.html', {'publishers': publishers})
+
+def lab9_task5(request):
+    # Highly rated books assumed rating >= 4
+    publishers = Publisher.objects.annotate(
+        high_rated_count=Count('book', filter=Q(book__rating__gte=4))
+    )
+    return render(request, 'bookmodule/lab9_task5.html', {'publishers': publishers})
+
+def lab9_task6(request):
+    publishers = Publisher.objects.annotate(
+        filtered_books_count=Count(
+            'book',
+            filter=Q(book__price__gt=50, book__quantity__lt=5, book__quantity__gte=1)
+        )
+    )
+    return render(request, 'bookmodule/lab9_task6.html', {'publishers': publishers})
