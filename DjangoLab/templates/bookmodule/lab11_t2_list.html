@@ -1,0 +1,23 @@
+{% extends "layouts/base.html" %}
+{% block title %} Lab 11 - Task 2 {% endblock title %}
+
+{% block content %}
+    <h1>Students List (Multiple Addresses - M2M)</h1>
+    <a href="{% url 'books.lab11.t2_add' %}">+ Add Student</a>
+    <hr>
+    {% for s in students %}
+        <p>
+            <strong>{{ s.name }}</strong> | Age: {{ s.age }} | Cities:
+            {% for addr in s.addresses.all %}
+                {{ addr.city }}{% if not forloop.last %}, {% endif %}
+            {% empty %}
+                None
+            {% endfor %}
+            | <a href="{% url 'books.lab11.t2_edit' s.id %}">Edit</a>
+            | <a href="{% url 'books.lab11.t2_delete' s.id %}">Delete</a>
+        </p>
+        <hr>
+    {% empty %}
+        <p>No students found.</p>
+    {% endfor %}
+{% endblock content %}

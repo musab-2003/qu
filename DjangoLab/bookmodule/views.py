@@ -1,8 +1,8 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.db.models import Q, Count, Sum, Avg, Max, Min, F, FloatField, ExpressionWrapper
 from django.utils import timezone
-from .models import Book, Address, Student, Publisher, Author
-from .forms import BookForm
+from .models import Book, Address, Student, Publisher, Author, Address2, Student2, Gallery
+from .forms import BookForm, StudentForm, Student2Form, GalleryForm
 
 def index(request):
     return render(request, "bookmodule/index.html")
@@ -202,3 +202,81 @@ def lab9_part2_deletebook(request, id):
     book = get_object_or_404(Book, id=id)
     book.delete()
     return redirect('books.lab9_part2.listbooks')
+# ================= Lab 11 - Task 1 (Student CRUD) =================
+def lab11_t1_list(request):
+    students = Student.objects.all()
+    return render(request, 'bookmodule/lab11_t1_list.html', {'students': students})
+
+def lab11_t1_add(request):
+    if request.method == 'POST':
+        form = StudentForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('books.lab11.t1_list')
+    else:
+        form = StudentForm()
+    return render(request, 'bookmodule/lab11_form.html', {'form': form, 'title': 'Add Student (Task 1)'})
+
+def lab11_t1_edit(request, id):
+    student = get_object_or_404(Student, id=id)
+    if request.method == 'POST':
+        form = StudentForm(request.POST, instance=student)
+        if form.is_valid():
+            form.save()
+            return redirect('books.lab11.t1_list')
+    else:
+        form = StudentForm(instance=student)
+    return render(request, 'bookmodule/lab11_form.html', {'form': form, 'title': 'Edit Student (Task 1)'})
+
+def lab11_t1_delete(request, id):
+    student = get_object_or_404(Student, id=id)
+    student.delete()
+    return redirect('books.lab11.t1_list')
+
+
+# ================= Lab 11 - Task 2 (Student2 M2M CRUD) =================
+def lab11_t2_list(request):
+    students = Student2.objects.all()
+    return render(request, 'bookmodule/lab11_t2_list.html', {'students': students})
+
+def lab11_t2_add(request):
+    if request.method == 'POST':
+        form = Student2Form(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('books.lab11.t2_list')
+    else:
+        form = Student2Form()
+    return render(request, 'bookmodule/lab11_form.html', {'form': form, 'title': 'Add Student (Task 2 - M2M)'})
+
+def lab11_t2_edit(request, id):
+    student = get_object_or_404(Student2, id=id)
+    if request.method == 'POST':
+        form = Student2Form(request.POST, instance=student)
+        if form.is_valid():
+            form.save()
+            return redirect('books.lab11.t2_list')
+    else:
+        form = Student2Form(instance=student)
+    return render(request, 'bookmodule/lab11_form.html', {'form': form, 'title': 'Edit Student (Task 2 - M2M)'})
+
+def lab11_t2_delete(request, id):
+    student = get_object_or_404(Student2, id=id)
+    student.delete()
+    return redirect('books.lab11.t2_list')
+
+
+# ================= Lab 11 - Task 3 (Images Upload) =================
+def lab11_t3_list(request):
+    items = Gallery.objects.all()
+    return render(request, 'bookmodule/lab11_t3_list.html', {'items': items})
+
+def lab11_t3_add(request):
+    if request.method == 'POST':
+        form = GalleryForm(request.POST, request.FILES)
+        if form.is_valid():
+            form.save()
+            return redirect('books.lab11.t3_list')
+    else:
+        form = GalleryForm()
+    return render(request, 'bookmodule/lab11_t3_form.html', {'form': form})
