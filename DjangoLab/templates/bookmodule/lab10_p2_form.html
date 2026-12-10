@@ -1,0 +1,11 @@
+{% extends "layouts/base.html" %}
+{% block title %} {{ action }} (Part 2) {% endblock title %}
+
+{% block content %}
+    <h1>{{ action }}</h1>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Save</button>
+    </form>
+{% endblock content %}

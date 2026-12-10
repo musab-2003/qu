@@ -1,0 +1,18 @@
+{% extends "layouts/base.html" %}
+{% block title %} Lab 10 Part 1 - List Books {% endblock title %}
+
+{% block content %}
+    <h1>Books List (Part 1)</h1>
+    <a href="{% url 'books.lab9_part1.addbook' %}">+ Add New Book</a>
+    <hr>
+    {% for book in books %}
+        <p>
+            <strong>{{ book.title }}</strong> | Price: {{ book.price }} | Qty: {{ book.quantity }} | Rating: {{ book.rating }}
+            | <a href="{% url 'books.lab9_part1.editbook' book.id %}">Edit</a>
+            | <a href="{% url 'books.lab9_part1.deletebook' book.id %}">Delete</a>
+        </p>
+        <hr>
+    {% empty %}
+        <p>No books available.</p>
+    {% endfor %}
+{% endblock content %}
