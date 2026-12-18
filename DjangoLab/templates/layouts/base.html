@@ -13,7 +13,25 @@
 
     {% include 'includes/header.html' %}
 
+    <div style="padding: 8px 15px; background-color: #f4f4f4; border-bottom: 1px solid #ddd;">
+        {% if user.is_authenticated %}
+            <span>Welcome, <strong>{{ user.username }}</strong></span> |
+            <a href="{% url 'users.logout' %}">Logout</a>
+        {% else %}
+            <a href="{% url 'users.login' %}">Login</a> |
+            <a href="{% url 'users.register' %}">Register</a>
+        {% endif %}
+    </div>
+
     <div class="container">
+        {% if messages %}
+            {% for message in messages %}
+                <div style="padding: 10px; margin: 10px 0; border: 1px solid #ccc; background-color: #f9f9f9;">
+                    <strong>{{ message }}</strong>
+                </div>
+            {% endfor %}
+        {% endif %}
+
         {% block content %}
         {% endblock %}
     </div>

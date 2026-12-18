@@ -3,6 +3,7 @@ from django.db.models import Q, Count, Sum, Avg, Max, Min, F, FloatField, Expres
 from django.utils import timezone
 from .models import Book, Address, Student, Publisher, Author, Address2, Student2, Gallery
 from .forms import BookForm, StudentForm, Student2Form, GalleryForm
+from django.contrib.auth.decorators import login_required
 
 def index(request):
     return render(request, "bookmodule/index.html")
@@ -203,10 +204,12 @@ def lab9_part2_deletebook(request, id):
     book.delete()
     return redirect('books.lab9_part2.listbooks')
 # ================= Lab 11 - Task 1 (Student CRUD) =================
+@login_required
 def lab11_t1_list(request):
     students = Student.objects.all()
     return render(request, 'bookmodule/lab11_t1_list.html', {'students': students})
 
+@login_required
 def lab11_t1_add(request):
     if request.method == 'POST':
         form = StudentForm(request.POST)
@@ -217,6 +220,7 @@ def lab11_t1_add(request):
         form = StudentForm()
     return render(request, 'bookmodule/lab11_form.html', {'form': form, 'title': 'Add Student (Task 1)'})
 
+@login_required
 def lab11_t1_edit(request, id):
     student = get_object_or_404(Student, id=id)
     if request.method == 'POST':
@@ -228,6 +232,7 @@ def lab11_t1_edit(request, id):
         form = StudentForm(instance=student)
     return render(request, 'bookmodule/lab11_form.html', {'form': form, 'title': 'Edit Student (Task 1)'})
 
+@login_required
 def lab11_t1_delete(request, id):
     student = get_object_or_404(Student, id=id)
     student.delete()
@@ -235,10 +240,12 @@ def lab11_t1_delete(request, id):
 
 
 # ================= Lab 11 - Task 2 (Student2 M2M CRUD) =================
+@login_required
 def lab11_t2_list(request):
     students = Student2.objects.all()
     return render(request, 'bookmodule/lab11_t2_list.html', {'students': students})
 
+@login_required
 def lab11_t2_add(request):
     if request.method == 'POST':
         form = Student2Form(request.POST)
@@ -249,6 +256,7 @@ def lab11_t2_add(request):
         form = Student2Form()
     return render(request, 'bookmodule/lab11_form.html', {'form': form, 'title': 'Add Student (Task 2 - M2M)'})
 
+@login_required
 def lab11_t2_edit(request, id):
     student = get_object_or_404(Student2, id=id)
     if request.method == 'POST':
@@ -260,6 +268,7 @@ def lab11_t2_edit(request, id):
         form = Student2Form(instance=student)
     return render(request, 'bookmodule/lab11_form.html', {'form': form, 'title': 'Edit Student (Task 2 - M2M)'})
 
+@login_required
 def lab11_t2_delete(request, id):
     student = get_object_or_404(Student2, id=id)
     student.delete()
@@ -267,10 +276,12 @@ def lab11_t2_delete(request, id):
 
 
 # ================= Lab 11 - Task 3 (Images Upload) =================
+@login_required
 def lab11_t3_list(request):
     items = Gallery.objects.all()
     return render(request, 'bookmodule/lab11_t3_list.html', {'items': items})
 
+@login_required
 def lab11_t3_add(request):
     if request.method == 'POST':
         form = GalleryForm(request.POST, request.FILES)
